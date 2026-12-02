@@ -474,7 +474,59 @@ a:hover {
 }
 
 .single-project {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
   align-items: center;
+}
+
+.project-schematic {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.project-figure {
+  width: 67%;
+  margin: 1.5rem auto 2rem;
+}
+
+.project-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.lcd-working-figure {
+  width: 67%;
+}
+
+.lcd-working-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.completed-project-figure {
+  width: 67%;
+}
+
+.completed-project-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .project-feature-image img {

@@ -36,36 +36,91 @@
       <section class="page-content">
         <div class="container">
           <div class="project-feature page-panel single-project">
-            <div class="project-feature-image">
-              <img src="assets/project-img-8279.jpg" alt="Arduino FM radio prototype with its LCD display" />
-              <img src="assets/project-img-8280.jpg" alt="Close-up of the Arduino and LCD wiring for the FM radio" />
-            </div>
             <div class="project-feature-copy">
-              <p class="eyebrow">Project Overview</p>
-              <h3>**unfinished**Arduino FM Radio</h3>
-              <p><strong>Fall 2026 - ECE 1100 - Discovery Project</strong></p>
-              <p><strong>Arduino, C/C++</strong></p>
-              <p>Based on a tutorial by educ8s.tv</p>
+              <p class="eyebrow">Discovery Project Fall 2026</p>
+              <h3>ECE Discovery Project: FM Radio</h3>
+
+              <p class="eyebrow">Overview</p>
               <p>
-                Using an Arduino Nano, I built an FM radio receiver that tunes between 87 and 107 MHz and displays the frequency on an LCD. I chose this project to improve my programming skills and learn about how radio signals are processed.
+                For my discovery project for ECE 1100, I decided to design and build a working FM radio using an Arduino Nano and several electronic components. I mainly followed a tutorial by <a href="https://educ8s.tv/" target="_blank" rel="noopener noreferrer">educ8s.tv</a>. I was interested in this project because it would require me to understand how different electronic components communicate and work together. My goal was to build a radio that could receive FM stations, allow the user to tune to different frequencies, and display the selected frequency on an LCD screen. I planned to use a TEA5767 FM receiver module to receive radio signals, an Arduino Nano to control the system, an LCD to display the station frequency, and an LM386 audio amplifier to power an external speaker.
               </p>
 
-              <p class="eyebrow">The Problem</p>
+              <p class="eyebrow">Process</p>
               <p>
-                Radios are everywhere, but I did not understand how a signal gets from a device to a radio. For my ECE 1100 Discovery Project, I wanted to learn about this topic. My overall goal was to use an Arduino Nano to build an FM radio receiver that could tune to a station and play it through a speaker. I chose this project because I desired to strengthen my programming skills in C/C++ and learn how radio signals are received and processed, as well as to explore my interest in radar and sensing.
+                I began by gathering the parts that I needed for the project. Before connecting the parts, I used KiCAD to design a simple schematic to follow. This honestly took me the longest because as I created the schematic, I was also trying to understand the purpose of each part and connection.
+              </p>
+              <figure class="project-figure">
+                <img
+                  src="assets/fm-radio-schematic.png"
+                  alt="Schematic for the Arduino FM radio project"
+                  class="project-schematic"
+                />
+                <figcaption>Figure 1: Schematic</figcaption>
+              </figure>
+              <p>
+                My first focus was getting the Arduino Nano and LCD display working together. I wrote code that allowed the LCD to display the FM frequency, and I used the Arduino's I2C communication to connect the TEA5767 receiver.
               </p>
 
-              <p class="eyebrow">The Process</p>
+              <figure class="project-figure lcd-working-figure">
+                <img
+                  src="assets/lcd-working.jpg"
+                  alt="Arduino Nano connected to a working LCD display"
+                  class="lcd-working-image"
+                />
+                <figcaption>Figure 2: Getting the LCD to work</figcaption>
+              </figure>
+
               <p>
-                The design uses an Arduino Nano as the controller and a TEA5767 FM radio module as the receiver. The Arduino Nano communicates with the module over the I2C interface, and a potentiometer sets the frequency. The Arduino reads the frequency’s analog value from this potentiometer, then maps it to a frequency that is between 87 and 107 MHz. A second potentiometer controls the volume. I wired the parts together on a breadboard, and I coded what was needed for the Nano to communicate properly.
+                My next step was to connect the radio receiver, so I worked on the code that would send the selected frequency to the receiver module. This was important because I needed the Arduino to actually communicate with the receiver so it could tune to a station rather than just display a number.
               </p>
               <p>
-                The module’s audio signal is very weak, so I sent the signal through an LM386 amplifier module to a small speaker. To see the tuned frequency, I used a Nokia 5110 LCD. I ran into some problems due to the materials I had. I needed to strip wire for multiple connections, including the speaker, so the volume of the noise that came out of the speaker was very faint. In the future, I could get a different speaker that would connect better.
+                I then focused on the audio. I needed to connect the receiver's audio output to an amplifier before sending it to the external speaker. I used an LM386 amplifier and connected it to the receiver with an audio cable. This part of the project took some troubleshooting because I had to identify the individual wires in the cable and figure out where the audio signal and ground had to go.
               </p>
 
-              <p class="eyebrow">The Outcome</p>
+              <figure class="project-figure completed-project-figure">
+                <img
+                  src="assets/completed-fm-radio.png"
+                  alt="Completed FM radio circuit"
+                  class="completed-project-image"
+                />
+                <figcaption>Figure 3: My completed FM radio circuit</figcaption>
+              </figure>
+
               <p>
-                In the end, the radio would receive the stations and my code worked, but the audio quality was very poor due to my limited supplies. The tutorial I followed states that the radio module’s own output was clean, so my weak point was the amplification and speaker. Some improvements I could consider are a better amplifier and speaker or a fine-tuning control. Overall, I learned how I2C communication works through Arduino, and I improved my programming skills.
+                By the end, I had the LCD displaying the frequency and was able to hear faint radio audio through the speaker. The sound was quieter than I had hoped, but overall, getting to the point of actually hearing audio felt rewarding.
+              </p>
+
+              <p class="eyebrow">Successes and Failures</p>
+              <p>
+                Seeing the different components finally working together was one of the most satisfying parts of the process. Displaying the text on the LCD at the beginning was an early success, but hearing the audio through the speaker was the biggest one because it meant that the entire system was working how I intended.
+              </p>
+              <p>
+                My biggest challenge was the audio. Even with connecting the receiver to the amplifier and speaker, I could only hear the radio very faintly. I tried changing the radio station and adjusting the amplifier's potentiometer, but neither of those changed much in the audio quality. I could hear voices through the speaker, but only if I pressed my ear very closely to it. Throughout the process, I ran into other points where I felt stuck. One issue I ran into was that the LCD would sometimes just turn off when I connected the audio cable to the radio module. I was not sure what was causing this initially, so I had to retrace my wiring and troubleshoot the connections before getting everything working again, which ended up being the issue. My biggest challenge overall was the audio.
+              </p>
+
+              <p class="eyebrow">ECE Skills Gained</p>
+              <p>
+                Although I would have liked to get to a point where I could hear the audio better, I learned a lot from this project. I overall gained a better understanding of how programming, circuit connections, and electronic components all contribute to making a device work.
+              </p>
+              <p>
+                One of the first skills I learned was how to connect different components and understand the purpose of each connection. This project helped me become familiar with reading a schematic and using it to guide my physical circuit.
+              </p>
+              <p>
+                I also gained experience with I2C communication. Before this project, I had no knowledge of how an Arduino communicates with other devices, so I learned how to use I2C to connect the LCD and FM receiver to the Arduino Nano and send information between them.
+              </p>
+              <p>
+                Another skill I developed was programming, by programming the Arduino to control hardware. I used libraries to operate the LCD and wrote code that sent tuning information to the TEA5767 receiver, which helped in my understanding of how software can control what happens in a physical circuit.
+              </p>
+              <p>
+                Lastly, I learned broadly about audio signals and amplification, such as why an audio signal needs to be amplified before it can produce sound.
+              </p>
+
+              <p class="eyebrow">Final Thoughts / Reflection</p>
+              <p>
+                My experience with this project was positive overall. I learned about and got an introduction to topics that I had previously no experience with. Before this project, I was interested in a wide range of the threads. My hope with this project was to gain exposure to topics in one of the threads that interested me. This has made me more interested in the sensing and exploration thread as well as the signals and processing thread. Though I am still curious about other threads, I hope to continue gaining experience that will help me decide which threads to pursue.
+              </p>
+              <p>
+                I will likely continue this project, as it is relatively simple at the moment. Currently, the frequency is determined by the user's input in the code. I plan on adding buttons to be able to change the frequency. I would also want to add a digital volume control instead of having to manually adjust the potentiometer on the LM386 board. I would also want to improve the audio system because it is currently only producing faint audio. I will need to figure out why it is so faint at the moment. These are just some of the many improvements I could make to this project.
               </p>
       </section>
     </main>
